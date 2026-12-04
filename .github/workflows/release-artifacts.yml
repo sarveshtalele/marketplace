@@ -31,7 +31,7 @@ jobs:
           uv run python scripts/package_appservice_zip.py --target mcp --output build/mcp.zip --allow-missing-bundle
           sha256sum build/portal.zip build/mcp.zip > build/SHA256SUMS
       - name: Upload release artifacts
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             build/portal.zip
