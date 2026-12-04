@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "api_contract.validate Output",
+  "type": "object",
+  "required": ["valid", "endpoint_count", "operations", "gaps"],
+  "properties": {
+    "valid": { "type": "boolean" },
+    "spec_version": { "type": "string" },
+    "endpoint_count": { "type": "integer" },
+    "operations": { "type": "array", "items": { "type": "object" } },
+    "gaps": { "type": "array", "items": { "type": "string" } }
+  }
+}

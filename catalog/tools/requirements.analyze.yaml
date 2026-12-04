@@ -1,0 +1,25 @@
+apiVersion: marketplace.agent/v1
+kind: Tool
+metadata:
+  id: requirements.analyze
+  displayName: Analyze Requirements & Testability
+  owner: platform-qe
+  version: 1.0.0
+  description: Analyzes structured feature requirements and acceptance criteria into deterministic test scenarios and risk flags.
+spec:
+  serverRef: agent-skills-mcp
+  handlerRef: marketplace.tools.handlers:analyze_requirements
+  inputSchema: schemas/tools/requirements.analyze.input.json
+  outputSchema: schemas/tools/requirements.analyze.output.json
+  sideEffects: read-only
+  risk: low
+  dataClassification: internal
+  timeoutSeconds: 15
+  maxOutputBytes: 500000
+  rateLimitPerMin: 60
+  idempotent: true
+  requiredActions:
+    - tool.invoke
+  relatedSkills:
+    - requirement-analysis
+  approval: none

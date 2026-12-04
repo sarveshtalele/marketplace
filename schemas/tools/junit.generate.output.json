@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "junit.generate Output",
+  "type": "object",
+  "required": ["file_name", "java_source", "traceability_manifest"],
+  "properties": {
+    "file_name": { "type": "string" },
+    "java_source": { "type": "string" },
+    "traceability_manifest": { "type": "array", "items": { "type": "object" } }
+  }
+}

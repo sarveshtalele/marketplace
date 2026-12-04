@@ -1,0 +1,25 @@
+apiVersion: marketplace.agent/v1
+kind: Tool
+metadata:
+  id: test_data.generate
+  displayName: Generate Deterministic Test Data
+  owner: platform-qe
+  version: 1.0.0
+  description: Generates deterministic positive, negative, and boundary test fixtures from field specifications.
+spec:
+  serverRef: agent-skills-mcp
+  handlerRef: marketplace.tools.handlers:generate_test_data
+  inputSchema: schemas/tools/test_data.generate.input.json
+  outputSchema: schemas/tools/test_data.generate.output.json
+  sideEffects: read-only
+  risk: low
+  dataClassification: internal
+  timeoutSeconds: 15
+  maxOutputBytes: 500000
+  rateLimitPerMin: 60
+  idempotent: true
+  requiredActions:
+    - tool.invoke
+  relatedSkills:
+    - test-data-generator
+  approval: none

@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-skills-marketplace"
+version = "0.1.0"
+description = "Private Governed Agent Skills, Tools, Plugins, and MCP Server Marketplace"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "jsonschema>=4.23.0",
+    "mcp>=1.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-multipart>=0.0.20",
+    "pyyaml>=6.0.2",
+    "sqlalchemy>=2.0.36",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2.0",
+]
+azure = [
+    "psycopg[binary]>=3.2.0",
+    "azure-identity>=1.19.0",
+    "azure-keyvault-secrets>=4.9.0",
+    "azure-storage-blob>=12.24.0",
+]
+dev = [
+    "mypy>=1.14.0",
+    "psycopg[binary]>=3.2.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+    "types-PyYAML>=6.0.12",
+    "types-jsonschema>=4.23.0",
+]
+
+[project.scripts]
+agent-skills-api = "marketplace.cli:run_api"
+agent-skills-mcp-remote = "marketplace.cli:run_mcp"
+agent-skills = "marketplace.cli:installer_main"
+marketplace-admin = "marketplace.cli:admin_main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/marketplace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "S104", "S105", "S106", "B008", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+ignore_missing_imports = true
+strict = false
+warn_unused_ignores = true

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marketplace MCP Server Manifest",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "marketplace.agent/v1" },
+    "kind": { "const": "McpServer" },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "displayName", "owner"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+        "displayName": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["transport", "endpointPath", "authMode", "risk"],
+      "properties": {
+        "transport": { "enum": ["streamable-http", "stdio-local"] },
+        "endpointPath": { "type": "string" },
+        "authMode": { "enum": ["bearer-token", "entra-oauth", "hybrid"] },
+        "risk": { "enum": ["low", "medium", "high", "critical"] },
+        "dataClassification": { "enum": ["public", "internal", "confidential", "restricted"] },
+        "rateLimitPerMin": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

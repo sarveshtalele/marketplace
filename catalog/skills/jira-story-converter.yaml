@@ -1,0 +1,28 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: jira-story-converter
+  displayName: Jira Story Converter
+  category: requirements
+  owner: platform-qe
+  version: 2.0.0
+  description: Converts Jira issues into machine-readable formats (Markdown, JSON, XML) for downstream test generation.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: jira-story-converter
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 5f54b03ceaf9ea6bf109c27ed49099de07e9322dd299ae0f54d2078007b04c9b
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_and_local_assets
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins:
+      - approved-jira
+    servers: []
+  governance:
+    dataClassification: confidential
+    risk: medium
+    reviewRequired: true

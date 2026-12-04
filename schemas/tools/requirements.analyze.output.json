@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "requirements.analyze Output",
+  "type": "object",
+  "required": ["summary", "test_scenarios", "risk_flags"],
+  "properties": {
+    "summary": { "type": "string" },
+    "test_scenarios": { "type": "array", "items": { "type": "object" } },
+    "risk_flags": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,25 @@
+apiVersion: marketplace.agent/v1
+kind: Tool
+metadata:
+  id: api_contract.validate
+  displayName: Validate API Contract
+  owner: platform-qe
+  version: 1.0.0
+  description: Validates OpenAPI/Swagger/JSON contract payloads and emits normalized endpoint and gap reports.
+spec:
+  serverRef: agent-skills-mcp
+  handlerRef: marketplace.tools.handlers:validate_api_contract
+  inputSchema: schemas/tools/api_contract.validate.input.json
+  outputSchema: schemas/tools/api_contract.validate.output.json
+  sideEffects: read-only
+  risk: low
+  dataClassification: internal
+  timeoutSeconds: 15
+  maxOutputBytes: 500000
+  rateLimitPerMin: 60
+  idempotent: true
+  requiredActions:
+    - tool.invoke
+  relatedSkills:
+    - api-contract-analyzer
+  approval: none

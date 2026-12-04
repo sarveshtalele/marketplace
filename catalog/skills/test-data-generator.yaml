@@ -1,0 +1,29 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: test-data-generator
+  displayName: Test Data Generator
+  category: test-automation
+  owner: platform-qe
+  version: 1.2.0
+  description: Generate deterministic test-data fixtures and payloads from test cases, validation rules, and API contracts.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: test-data-generator
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: c815ca9900cb5646557399ed72cae603c4b3ac6c884f295a8b7adea5a3f20691
+  entrypoint: SKILL.md
+  execution:
+    mode: approved_remote_handler
+    handlerRef: marketplace.tools.handlers:generate_test_data
+  dependencies:
+    tools:
+      - test_data.generate
+    plugins: []
+    servers:
+      - agent-skills-mcp
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

@@ -1,0 +1,24 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --locked --extra dev
+      - name: Run security and authorization test suite
+        run: uv run pytest tests/security -q
+      - name: Check for accidental secrets or unignored env/db files
+        run: |
+          if git ls-files | grep -E '(\.env$|\.db$|\.sqlite|var/skills/)'; then
+            echo "Forbidden local secret or bundle artifact tracked in Git!"
+            exit 1
+          fi

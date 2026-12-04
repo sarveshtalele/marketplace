@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: test-design-generator
+  displayName: Test Design Generator
+  category: test-automation
+  owner: platform-qe
+  version: 1.0.0
+  description: Generate structured, deterministic test cases from analyzed requirements, acceptance criteria, validation rules, and optional API contracts.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: test-design-generator
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 724a365e6340d11b6d49376c760e03e7b62d82daa27e45d8a3bea25085f4fd8a
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_only
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

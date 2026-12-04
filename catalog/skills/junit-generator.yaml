@@ -1,0 +1,29 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: junit-generator
+  displayName: JUnit Generator
+  category: test-automation
+  owner: platform-qe
+  version: 1.0.0
+  description: Generate standalone JUnit 5 Java test skeletons and a traceability manifest from structured test cases, fixtures, or test-design-generator output.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: junit-generator
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 7c67001b70fa9d71a3f69e3728c76b0c0c326b50d02b7bd6e938b60202ecbecd
+  entrypoint: SKILL.md
+  execution:
+    mode: approved_remote_handler
+    handlerRef: marketplace.tools.handlers:generate_junit
+  dependencies:
+    tools:
+      - junit.generate
+    plugins: []
+    servers:
+      - agent-skills-mcp
+  governance:
+    dataClassification: internal
+    risk: medium
+    reviewRequired: true

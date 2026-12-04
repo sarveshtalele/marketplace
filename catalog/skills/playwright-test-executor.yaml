@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: playwright-test-executor
+  displayName: Playwright Test Executor
+  category: test-automation
+  owner: platform-qe
+  version: 1.0.0
+  description: Execute Playwright UI, API, and hybrid test suites, inspect runner artifacts, and emit traceable machine-readable execution reports.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: playwright-test-executor
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 7f4cbd85c4e374cd31f8b4cf050d3bd14e65a4a8d3f6764bb7f0561bf398ecf8
+  entrypoint: SKILL.md
+  execution:
+    mode: upstream_mcp_dependency
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: medium
+    reviewRequired: true

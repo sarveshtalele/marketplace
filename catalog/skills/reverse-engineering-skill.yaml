@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: reverse-engineering-skill
+  displayName: Reverse Engineering Skill
+  category: architecture
+  owner: platform-qe
+  version: 3.2.0
+  description: Reverse engineer any repository or local folder into a 4-section architecture, auth, domain workflow, and UI navigation report.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: reverse-engineering-skill
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: fc1edeb75af9ed786caf696418e849051f03adcb3cec9ee03d296e44c8a1fc9d
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_and_local_assets
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: playwright-test-generator
+  displayName: Playwright Test Generator
+  category: test-automation
+  owner: platform-qe
+  version: 2.0.0
+  description: Generate Playwright TypeScript UI and API automation scripts from structured test cases, fixtures, and acceptance criteria.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: playwright-test-generator
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 7aee70c28bea5955653e69e9f4dbcbe6fe97e1a07bf1c1b721df3d69944a0fc3
+  entrypoint: SKILL.md
+  execution:
+    mode: upstream_mcp_dependency
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: medium
+    reviewRequired: true

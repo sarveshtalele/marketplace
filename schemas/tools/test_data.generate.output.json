@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "test_data.generate Output",
+  "type": "object",
+  "required": ["seed", "fixtures"],
+  "properties": {
+    "seed": { "type": "integer" },
+    "fixtures": { "type": "object" }
+  }
+}

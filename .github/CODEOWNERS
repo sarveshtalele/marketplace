@@ -1,0 +1,11 @@
+# Code owners for governed marketplace domains
+* @sarveshtalele
+/src/marketplace/policy/ @sarveshtalele
+/src/marketplace/auth/ @sarveshtalele
+/src/marketplace/plugins/ @sarveshtalele
+/catalog/ @sarveshtalele
+/schemas/ @sarveshtalele
+/migrations/ @sarveshtalele
+/frontend/ @sarveshtalele
+/deploy/ @sarveshtalele
+/.github/ @sarveshtalele

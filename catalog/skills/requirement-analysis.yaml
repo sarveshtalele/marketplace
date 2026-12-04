@@ -1,0 +1,29 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: requirement-analysis
+  displayName: Requirement Analysis
+  category: requirements
+  owner: platform-qe
+  version: 1.0.0
+  description: Pre-development planning skill that deterministically identifies files, classes, patterns, and security/compliance rules that apply.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: requirement-analysis
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 69ebc78cb7998df7ca34c0c81591ecc2fdd6c3a63e8acd41cc95dbefe2655023
+  entrypoint: SKILL.md
+  execution:
+    mode: approved_remote_handler
+    handlerRef: marketplace.tools.handlers:analyze_requirements
+  dependencies:
+    tools:
+      - requirements.analyze
+    plugins: []
+    servers:
+      - agent-skills-mcp
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

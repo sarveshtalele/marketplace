@@ -1,0 +1,29 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: api-contract-analyzer
+  displayName: API Contract Analyzer
+  category: api-testing
+  owner: platform-qe
+  version: 1.0.0
+  description: Extract normalized API contracts from OpenAPI 3.x, Swagger 2.0, or JSON Schema inputs for downstream test design, coverage, and traceability.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: api-contract-analyzer
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: d3da03825788510384a65c745d5c710ef80535f3cd8e4e0d2ef9b3b0ca425084
+  entrypoint: SKILL.md
+  execution:
+    mode: approved_remote_handler
+    handlerRef: marketplace.tools.handlers:validate_api_contract
+  dependencies:
+    tools:
+      - api_contract.validate
+    plugins: []
+    servers:
+      - agent-skills-mcp
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

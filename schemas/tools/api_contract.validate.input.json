@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "api_contract.validate Input",
+  "type": "object",
+  "required": ["contract"],
+  "properties": {
+    "contract": { "type": "object" },
+    "strict": { "type": "boolean", "default": true }
+  },
+  "additionalProperties": false
+}

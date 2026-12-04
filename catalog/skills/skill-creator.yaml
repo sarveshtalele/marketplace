@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: skill-creator
+  displayName: Skill Creator
+  category: authoring
+  owner: platform-qe
+  version: 1.0.0
+  description: Interactive, Q&A-driven Agent Skill creator and optimizer conforming to AgentSkills.io Spec 1.0 with automated test suites.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: skill-creator
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: b698e9cbecae8f0e9ff03156ffec64a99d92e6a480d078b5481c3d682530e179
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_and_local_assets
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

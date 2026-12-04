@@ -1,0 +1,14 @@
+apiVersion: marketplace.agent/v1
+kind: McpServer
+metadata:
+  id: agent-skills-mcp
+  displayName: Agent Skills Remote MCP Server
+  owner: platform-qe
+  version: 1.0.0
+spec:
+  transport: streamable-http
+  endpointPath: /mcp
+  authMode: hybrid
+  risk: low
+  dataClassification: internal
+  rateLimitPerMin: 120

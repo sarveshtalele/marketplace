@@ -1,0 +1,19 @@
+apiVersion: marketplace.agent/v1
+kind: Plugin
+metadata:
+  id: approved-jira
+  displayName: Jira Cloud Connector
+  owner: platform-qe
+  version: 1.0.0
+spec:
+  transport: https-mcp
+  endpoint: https://jira-mcp.example.org/mcp
+  allowedHosts:
+    - jira-mcp.example.org
+  authProfileRef: secret://local-vault/jira-oauth-profile
+  exposedToolAllowlist:
+    - jira.search_issues
+    - jira.get_issue
+  dataClassification: confidential
+  risk: medium
+  approvalRequired: true

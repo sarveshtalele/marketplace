@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: skill-setup-checker
+  displayName: Skill Setup Checker
+  category: governance-security
+  owner: platform-qe
+  version: 1.0.0
+  description: Audits installed Claude Code skills against an approved central skills catalogue. Strictly read-only governance auditor.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: skill-setup-checker
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 2e74ba3a9d7c1c35140fd9ac292dec8029e4253000f4a56c04cff530b5812431
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_and_local_assets
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true

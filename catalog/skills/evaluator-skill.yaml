@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: evaluator-skill
+  displayName: Skill Evaluator
+  category: governance-security
+  owner: platform-qe
+  version: 1.0.0
+  description: Audits agent skills on quality and security (AST taint tracking, YARA signatures, Unicode deception) producing scored Markdown, JSON, and SARIF reports.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: evaluator-skill
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 3f58f919e19d92896a9fde877fed777820707da7c7bae7efac942abe2813596e
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_and_local_assets
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: medium
+    reviewRequired: true

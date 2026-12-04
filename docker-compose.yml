@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: marketplace
+      POSTGRES_PASSWORD: marketplace_local_dev
+      POSTGRES_DB: marketplace
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketplace"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  control-plane:
+    build: .
+    command: ["python", "-m", "uvicorn", "marketplace.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8765"]
+    environment:
+      MARKETPLACE_ENV: local
+      MARKETPLACE_DATABASE_URL: postgresql+psycopg://marketplace:marketplace_local_dev@postgres:5432/marketplace
+      MARKETPLACE_SESSION_SECRET: local-compose-change-me-32-bytes-secret
+    ports:
+      - "8765:8765"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./var:/app/var
+
+  remote-mcp:
+    build: .
+    command: ["python", "-m", "marketplace.mcp.server", "--host", "0.0.0.0", "--port", "8766"]
+    environment:
+      MARKETPLACE_ENV: local
+      MARKETPLACE_DATABASE_URL: postgresql+psycopg://marketplace:marketplace_local_dev@postgres:5432/marketplace
+      MARKETPLACE_REMOTE_MCP_ALLOWED_HOSTS: 127.0.0.1,127.0.0.1:*,localhost,localhost:*,remote-mcp,remote-mcp:*
+    ports:
+      - "8766:8766"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./var:/app/var
+
+volumes:
+  pgdata:

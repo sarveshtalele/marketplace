@@ -1,0 +1,27 @@
+apiVersion: marketplace.agent/v1
+kind: Skill
+metadata:
+  id: coverage-analyzer
+  displayName: Coverage Analyzer
+  category: quality-engineering
+  owner: platform-qe
+  version: 1.0.0
+  description: Analyze evidence-based test coverage and identify actionable gaps by comparing traceable test cases with requirements, validation rules, and optional API contracts.
+spec:
+  source:
+    repository: sarveshtalele/agent-skills
+    path: coverage-analyzer
+    commit: 396a68da16d3b4a3629b731c119675e1def3defa
+    bundleSha256: 5a5584b8b9c0e8a75ff644a034def4815357f8222eb1e15b23ecd58703fff2f7
+  entrypoint: SKILL.md
+  execution:
+    mode: instruction_and_local_assets
+    handlerRef: null
+  dependencies:
+    tools: []
+    plugins: []
+    servers: []
+  governance:
+    dataClassification: internal
+    risk: low
+    reviewRequired: true
